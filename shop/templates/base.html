@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Магазин{% endblock %}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f5f5f5;
+        }
+
+        /* ===== HEADER ===== */
+        header {
+            background: #1f2937;
+            color: #fff;
+            padding: 15px 0;
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+
+        .logo {
+            font-size: 1.5em;
+            font-weight: bold;
+        }
+
+        .logo a {
+            color: #fff;
+            text-decoration: none;
+        }
+
+        nav a {
+            color: #fff;
+            margin-left: 15px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        /* ===== MAIN ===== */
+        main {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+            min-height: 70vh;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: #111827;
+            color: #ccc;
+            padding: 30px 0;
+            margin-top: 40px;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            padding: 0 20px;
+        }
+
+        .footer-column {
+            margin-bottom: 15px;
+        }
+
+        .footer-column h4 {
+            margin-bottom: 10px;
+            color: #fff;
+        }
+
+        .footer-column a {
+            color: #ccc;
+            display: block;
+            text-decoration: none;
+            margin-bottom: 5px;
+        }
+
+        .footer-column a:hover {
+            color: #fff;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 0.9em;
+            color: #777;
+        }
+    </style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header>
+    <div class="header-container">
+        <div class="logo">
+            <a href="{% url 'home' %}">🛒 MyShop</a>
+        </div>
+        <nav>
+            <a href="{% url 'product_list' %}">Каталог</a>
+            <a href="{% url 'cart' %}">Корзина</a>
+            {% if user.is_authenticated %}
+                <span>Привет, {{ user.username }}</span>
+                <a href="{% url 'logout' %}">Выйти</a>
+            {% else %}
+                <a href="{% url 'login' %}">Войти</a>
+            {% endif %}
+        </nav>
+    </div>
+</header>
+
+<!-- ===== MAIN CONTENT ===== -->
+<main>
+    {% block content %}{% endblock %}
+</main>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+    <div class="footer-container">
+        <div class="footer-column">
+            <h4>Магазин</h4>
+            <a href="{% url 'product_list' %}">Каталог</a>
+            <a href="{% url 'cart' %}">Корзина</a>
+        </div>
+
+        <div class="footer-column">
+            <h4>Аккаунт</h4>
+            {% if user.is_authenticated %}
+                <a href="{% url 'logout' %}">Выйти</a>
+            {% else %}
+                <a href="{% url 'login' %}">Войти</a>
+            {% endif %}
+        </div>
+
+        <div class="footer-column">
+            <h4>Контакты</h4>
+            <span>Email: support@myshop.com</span>
+            <span>Тел: +996 557 504 007</span>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        © 2026 MyShop. Все права защищены.
+    </div>
+</footer>
+
+</body>
+</html>

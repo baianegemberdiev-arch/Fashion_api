@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Заказ</title>
+</head>
+<body>
+
+<h2>✅ Заказ №{{ order.id }} оформлен!</h2>
+
+<p>Сумма: {{ order.total_price }} сом</p>
+
+<a href="{% url 'product_list' %}">В магазин</a>
+
+</body>
+</html>

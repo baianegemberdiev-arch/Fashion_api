@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Заказ оформлен</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 30px; background: #f8f8f8; }
+        .container { background: #fff; padding: 20px; border-radius: 10px; max-width: 500px; margin: auto; text-align: center; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+        h2 { color: #4CAF50; }
+        a { display: inline-block; margin-top: 20px; padding: 10px 20px; background: #4CAF50; color: #fff; text-decoration: none; border-radius: 5px; }
+        a:hover { background: #45a049; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>✅ Заказ №{{ order.id }} оформлен!</h2>
+        <p>Сумма: {{ order.total_price }} сом</p>
+        <a href="{% url 'product_list' %}">В магазин</a>
+    </div>
+</body>
+</html>
